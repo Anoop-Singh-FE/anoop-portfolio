@@ -2,61 +2,10 @@
   padding-top: 80px;
 }
 
-.section-container {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 80px 24px 100px;
-}
+// ── Resume-specific overrides ───────────────────────────
+.section-container { max-width: 1000px; }
 
-.section-label {
-  font-family: 'JetBrains Mono', 'Courier New', monospace;
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #6c8eff;
-  margin-bottom: 12px;
-}
-
-.section-title {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(32px, 5vw, 52px);
-  font-weight: 800;
-  color: #e2e8f0;
-  margin-bottom: 16px;
-}
-
-.section-sub {
-  color: #64748b;
-  font-size: 16px;
-  line-height: 1.7;
-  margin-bottom: 28px;
-}
-
-.page-header {
-  margin-bottom: 48px;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #6c8eff;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 13px 28px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-  text-decoration: none;
-
-  &:hover {
-    background: #557aff;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(108,142,255,0.35);
-  }
-}
+.section-sub { margin-bottom: 28px; }
 
 .pdf-wrapper {
   width: 100%;

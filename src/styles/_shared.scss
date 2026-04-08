@@ -1,0 +1,96 @@
+// ── Shared Layout ───────────────────────────────────────
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 24px 100px;
+}
+
+.page-header {
+  margin-bottom: 48px;
+}
+
+// ── Section Typography ──────────────────────────────────
+.section-label {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #6c8eff;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  color: #e2e8f0;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  color: #64748b;
+  font-size: 16px;
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+// ── Buttons ─────────────────────────────────────────────
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #6c8eff;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background: #557aff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 142, 255, 0.35);
+  }
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(108, 142, 255, 0.1);
+  color: #6c8eff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(108, 142, 255, 0.3);
+  transition: all 0.2s;
+
+  &:hover {
+    background: rgba(108, 142, 255, 0.18);
+    transform: translateY(-2px);
+  }
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 13px 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s;
+
+  &:hover {
+    color: #e2e8f0;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}

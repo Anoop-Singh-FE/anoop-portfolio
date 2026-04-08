@@ -35,10 +35,14 @@
     </div>
 
     <div class="mobile-menu" id="mobile-menu" *ngIf="isMobileMenuOpen()">
-        <a *ngFor="let link of navLinks" [routerLink]="link.path" routerLinkActive="active"
-            [routerLinkActiveOptions]="{exact: link.path === '/'}" (click)="closeMenu()">
-            {{ link.label }}
-        </a>
+        <ul role="list">
+            <li *ngFor="let link of navLinks">
+                <a [routerLink]="link.path" routerLinkActive="active"
+                    [routerLinkActiveOptions]="{exact: link.path === '/'}" (click)="closeMenu()">
+                    {{ link.label }}
+                </a>
+            </li>
+        </ul>
         <a routerLink="/contact" class="cta-btn mobile-cta" (click)="closeMenu()">
             Hire Me
         </a>
