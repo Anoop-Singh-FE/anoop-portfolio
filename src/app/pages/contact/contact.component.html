@@ -41,8 +41,11 @@
                         <div class="form-group">
                             <label for="name">Your Name</label>
                             <input id="name" name="name" type="text" placeholder="John Doe" [(ngModel)]="formData.name"
-                                required #nameField="ngModel" [class.error]="nameField.invalid && nameField.touched">
-                            <span class="field-error" *ngIf="nameField.invalid && nameField.touched">
+                                required #nameField="ngModel"
+                                [class.error]="nameField.invalid && nameField.touched"
+                                [attr.aria-invalid]="nameField.invalid && nameField.touched ? true : null"
+                                [attr.aria-describedby]="nameField.invalid && nameField.touched ? 'name-error' : null">
+                            <span id="name-error" class="field-error" *ngIf="nameField.invalid && nameField.touched" role="alert">
                                 Name is required
                             </span>
                         </div>
@@ -51,8 +54,10 @@
                             <label for="email">Your Email</label>
                             <input id="email" name="email" type="email" placeholder="john@company.com"
                                 [(ngModel)]="formData.email" required email #emailField="ngModel"
-                                [class.error]="emailField.invalid && emailField.touched">
-                            <span class="field-error" *ngIf="emailField.invalid && emailField.touched">
+                                [class.error]="emailField.invalid && emailField.touched"
+                                [attr.aria-invalid]="emailField.invalid && emailField.touched ? true : null"
+                                [attr.aria-describedby]="emailField.invalid && emailField.touched ? 'email-error' : null">
+                            <span id="email-error" class="field-error" *ngIf="emailField.invalid && emailField.touched" role="alert">
                                 Valid email is required
                             </span>
                         </div>
@@ -62,23 +67,34 @@
                         <label for="subject">Subject</label>
                         <input id="subject" name="subject" type="text" placeholder="Frontend Engineer Role at..."
                             [(ngModel)]="formData.subject" required #subjectField="ngModel"
-                            [class.error]="subjectField.invalid && subjectField.touched">
+                            [class.error]="subjectField.invalid && subjectField.touched"
+                            [attr.aria-invalid]="subjectField.invalid && subjectField.touched ? true : null"
+                            [attr.aria-describedby]="subjectField.invalid && subjectField.touched ? 'subject-error' : null">
+                        <span id="subject-error" class="field-error" *ngIf="subjectField.invalid && subjectField.touched" role="alert">
+                            Subject is required
+                        </span>
                     </div>
 
                     <div class="form-group">
                         <label for="message">Message</label>
                         <textarea id="message" name="message" rows="5"
                             placeholder="Tell me about the role or project..." [(ngModel)]="formData.message" required
-                            #messageField="ngModel" [class.error]="messageField.invalid && messageField.touched">
-            </textarea>
+                            #messageField="ngModel"
+                            [class.error]="messageField.invalid && messageField.touched"
+                            [attr.aria-invalid]="messageField.invalid && messageField.touched ? true : null"
+                            [attr.aria-describedby]="messageField.invalid && messageField.touched ? 'message-error' : null">
+                        </textarea>
+                        <span id="message-error" class="field-error" *ngIf="messageField.invalid && messageField.touched" role="alert">
+                            Message is required
+                        </span>
                     </div>
 
                     <!-- Success / Error feedback -->
-                    <div class="form-feedback success" *ngIf="submitStatus === 'success'">
-                        ✅ Message sent! I'll get back to you within 24 hours.
+                    <div class="form-feedback success" *ngIf="submitStatus === 'success'" role="alert">
+                        Message sent! I'll get back to you within 24 hours.
                     </div>
-                    <div class="form-feedback error-msg" *ngIf="submitStatus === 'error'">
-                        ❌ Something went wrong. Please email me directly at anoopsingh635&#64;gmail.com
+                    <div class="form-feedback error-msg" *ngIf="submitStatus === 'error'" role="alert">
+                        Something went wrong. Please email me directly at anoopsingh635&#64;gmail.com
                     </div>
 
                     <button type="submit" class="submit-btn" [disabled]="isSubmitting">

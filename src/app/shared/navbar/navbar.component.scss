@@ -69,6 +69,12 @@ nav {
       color: #6c8eff;
       background: rgba(108, 142, 255, 0.1);
     }
+
+    &:focus-visible {
+      outline: 2px solid #6c8eff;
+      outline-offset: 2px;
+      color: #e2e8f0;
+    }
   }
 }
 
@@ -89,6 +95,11 @@ nav {
     border-color: #6c8eff;
     color: #6c8eff !important;
   }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
 }
 
 // Hamburger
@@ -100,6 +111,7 @@ nav {
   border: none;
   cursor: pointer;
   padding: 4px;
+  border-radius: 6px;
 
   span {
     display: block;
@@ -113,6 +125,11 @@ nav {
   &.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   &.open span:nth-child(2) { opacity: 0; }
   &.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  &:focus-visible {
+    outline: 2px solid #6c8eff;
+    outline-offset: 4px;
+  }
 }
 
 // Mobile menu
@@ -136,6 +153,12 @@ nav {
     &:hover, &.active {
       color: #6c8eff;
       background: rgba(108, 142, 255, 0.08);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #6c8eff;
+      outline-offset: 2px;
+      color: #e2e8f0;
     }
   }
 

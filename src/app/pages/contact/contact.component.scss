@@ -180,7 +180,8 @@
     &::placeholder { color: #334155; }
 
     &:focus {
-      outline: none;
+      outline: 2px solid rgba(108,142,255,0.6);
+      outline-offset: 2px;
       border-color: rgba(108,142,255,0.4);
       background: rgba(108,142,255,0.04);
     }
@@ -236,5 +237,10 @@
   &:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
   }
 }

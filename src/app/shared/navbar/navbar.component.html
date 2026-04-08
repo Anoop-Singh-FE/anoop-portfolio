@@ -1,4 +1,4 @@
-<nav [class.scrolled]="isScrolled()">
+<nav [class.scrolled]="isScrolled()" aria-label="Main navigation">
     <div class="nav-container">
 
         <a routerLink="/" class="logo" (click)="closeMenu()">
@@ -20,7 +20,13 @@
             Hire Me
         </a>
 
-        <button class="hamburger" (click)="toggleMenu()" [class.open]="isMobileMenuOpen()">
+        <button
+            class="hamburger"
+            (click)="toggleMenu()"
+            [class.open]="isMobileMenuOpen()"
+            [attr.aria-expanded]="isMobileMenuOpen()"
+            aria-controls="mobile-menu"
+            [attr.aria-label]="isMobileMenuOpen() ? 'Close navigation menu' : 'Open navigation menu'">
             <span></span>
             <span></span>
             <span></span>
@@ -28,7 +34,7 @@
 
     </div>
 
-    <div class="mobile-menu" *ngIf="isMobileMenuOpen()">
+    <div class="mobile-menu" id="mobile-menu" *ngIf="isMobileMenuOpen()">
         <a *ngFor="let link of navLinks" [routerLink]="link.path" routerLinkActive="active"
             [routerLinkActiveOptions]="{exact: link.path === '/'}" (click)="closeMenu()">
             {{ link.label }}
